@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Task Manager</title></head>
+<body>
+  <h1>Task Manager</h1>
+  <form method="post" action="/tasks">
+    <input name="title" placeholder="New task" required>
+    <button>Add</button>
+  </form>
+  <ul>
+    {% for id, title in tasks %}
+    <li>{{ title }}</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
