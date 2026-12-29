@@ -112,6 +112,31 @@
       opacity: .7;
       margin-top: 1.5rem;
     }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    li span {
+      flex: 1;
+      min-width: 0;
+    }
+
+    li button {
+      padding: .4rem .8rem;
+      font-size: .9rem;
+    }
+
+    .done {
+      text-decoration: line-through;
+      opacity: .6;
+    }
+
+    .delete {
+      background: #dc2626;
+    }
   </style>
 </head>
 
@@ -123,8 +148,14 @@
       <button>Add</button>
     </form>
     <ul>
-      {% for id, title in tasks %}
-      <li>{{ title }}</li>
+      {% for id, title, done in tasks %}
+      <li>
+        <span{% if done %} class="done" {% endif %}>{{ title }}</span>
+          {% if not done %}
+          <form method="post" action="/tasks/{{ id }}/done"><button>Done</button></form>
+          {% endif %}
+          <form method="post" action="/tasks/{{ id }}/delete"><button class="delete">Delete</button></form>
+      </li>
       {% endfor %}
     </ul>
     {% if not tasks %}<p class="empty">No tasks yet. Add your first one!</p>{% endif %}
