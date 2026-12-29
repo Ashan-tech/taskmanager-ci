@@ -26,4 +26,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+
+      - name: Dependency scan
+        run: pip install pip-audit && pip-audit -r requirements.txt
+
+      - name: Code scan
+        run: pip install bandit && bandit -r . -x ./test_main.py
+
       - run: pytest
